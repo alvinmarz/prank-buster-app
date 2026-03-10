@@ -355,6 +355,7 @@
                     <a href="{{ route('panggilan.export.pdf', [
                             'start_date' => request('start_date'),
                             'end_date' => request('end_date'),
+                            'search' => request('search'),
                             'kategori' => 'Informasi'
                         ]) }}"
                         class="bg-red-400 px-4 py-2 text-white text-center rounded text-sm shadow-lg flex items-center justify-center"

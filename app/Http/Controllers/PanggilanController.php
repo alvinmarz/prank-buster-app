@@ -21,6 +21,7 @@ use App\Helpers\MachineLearningHelper;
 
 
 
+
 class PanggilanController extends Controller
 {
 
@@ -384,6 +385,7 @@ class PanggilanController extends Controller
 
     public function exportPdf(Request $request)
     {
+        
         ini_set('memory_limit', '512M');
         set_time_limit(300);
 
@@ -392,6 +394,18 @@ class PanggilanController extends Controller
         $endDate = $request->end_date ? Carbon::parse($request->end_date)->endOfDay() : null;
 
         $query = Panggilan::where('kategori', $kategori);
+
+        // 🔍 FILTER SEARCH        
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('no_laporan', 'like', "%{$search}%")
+                    ->orWhere('nomor_telepon', 'like', "%{$search}%")
+                    ->orWhere('nama_pelapor', 'like', "%{$search}%")
+                    ->orWhere('status', 'like', "%{$search}%")
+                    ->orWhere('kategori', 'like', "%{$search}%");
+            });
+        }
 
         if ($startDate && $endDate) {
             if ($startDate->gt($endDate)) {

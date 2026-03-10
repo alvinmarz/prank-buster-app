@@ -18,6 +18,7 @@ class LaporanController extends Controller
         $kategori = $request->kategori ?? ['Pengaduan', 'Informasi'];
 
         $query = Panggilan::query();
+        
 
         // 🔍 Filter kategori (pakai whereIn jika array)
         if (is_array($kategori)) {
@@ -90,6 +91,18 @@ class LaporanController extends Controller
         // ✅ Query with whereIn
         $query = Panggilan::query();
         $query->whereIn('kategori', $kategori);
+
+        // 🔍 FILTER SEARCH
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('no_laporan', 'like', "%{$search}%")
+                    ->orWhere('nomor_telepon', 'like', "%{$search}%")
+                    ->orWhere('nama_pelapor', 'like', "%{$search}%")
+                    ->orWhere('status', 'like', "%{$search}%")
+                    ->orWhere('kategori', 'like', "%{$search}%");
+            });
+        }
 
         if ($startDate && $endDate) {
             if ($startDate->gt($endDate)) {

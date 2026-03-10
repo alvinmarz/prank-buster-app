@@ -73,7 +73,7 @@
         <tbody>
             @foreach ($panggilan as $index => $row)
             <tr>
-                <td>{{ ($chunkIndex * 50) + $index + 1 }}</td>
+                <td>{{ $index + 1 }}</td>
                 <td>{{ $row->no_laporan }}</td>
                 <td>{{ $row->nomor_telepon }}</td>
                 <td>{{ $row->jumlah_panggilan }}x</td>
